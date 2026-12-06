@@ -1,6 +1,6 @@
 # ADO Sprint Backlog Ranker
 
-`/sprank` is a GitHub Copilot skill that recommends a priority order for an Azure DevOps sprint. It ranks each main work item once and lists its open sprint subtasks in the adjacent **Subtasks** column. Any open subtask in the target sprint qualifies, including when its parent remains in an older sprint or the product backlog. Compare **Current Rank** with **Suggested Rank** to apply the recommended order manually in Azure DevOps. Current Rank is Unknown when the source cannot establish the sprint backlog position.
+`/sprank` is a GitHub Copilot skill that recommends a priority order for an Azure DevOps sprint. It ranks each main work item once and lists its open sprint subtasks in the adjacent **Subtask** column, with each task's remaining work in **Remaining Hour**. Any open subtask in the target sprint qualifies, including when its parent remains in an older sprint or the product backlog. Compare **Current Rank** with **Suggested Rank** to apply the recommended order manually in Azure DevOps. Current Rank follows the team's **Boards > Sprints > Backlog** order, including groups shown through their sprint subtasks. When the actual position is unavailable, the skill explains what evidence is missing.
 
 ## Use it
 
@@ -25,9 +25,10 @@ Confirmed carry-forward requires a verified move from the immediately preceding 
 
 ## Example output
 
-| Current Rank | Suggested Rank | Main work item | Subtasks | Type / origin | State | Why it ranks here | Estimate |
+| Current Rank | Suggested Rank | Main work item | Subtask | Remaining Hour | Type/Origin | State | Reasoning |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2 | 1 | #101 — Fix duplicate invoice totals | #201 — Testing (carried, To Do, 2h), #202 — Merge (carried, To Do, 0.5h) | Customer-reported bug | In Sprint | Confirmed carry-forward from the previous sprint | 2.5h carried |
-| 1 | 2 | #102 — Add invoice search | #203 — Testing (To Do, 3h) | PBI | Approved | Parent is in the product backlog. Ranked as a PBI for its open sprint task. | — |
+| 2 | 1 | #101 — Fix duplicate invoice totals | #201 — Testing (To Do, carried)<br>#202 — Merge (To Do, carried) | 2<br>0.5 | Customer-reported bug | In Sprint | Confirmed carry-forward from the previous sprint. |
+| 1 | 2 | #102 — Add invoice search | #203 — Testing (To Do) | 3 | PBI | Approved | Product backlog parent. The sprint backlog shows its group through the open Testing task. |
+
 
 See [GitHub Copilot app setup](https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app) and the [Azure DevOps MCP server](https://github.com/microsoft/azure-devops-mcp).
